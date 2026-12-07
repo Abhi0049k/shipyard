@@ -47,3 +47,10 @@ a {
     color-scheme: dark;
   }
 }
+
+/* app/globals.css (the responsive grid) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.1rem;
+}
