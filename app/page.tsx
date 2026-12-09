@@ -1,7 +1,15 @@
 // app/page.tsx
+import type { Metadata } from "next";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
 
+export const metadata: Metadata = {
+  title: "ShipYard: Gear for builders, runners, and explorers",
+  description:
+    "Browse sneakers, audio, wearables, and gadgets in the ShipYard catalog.",
+};
+
+/** Catalog home page listing all ShipYard products. */
 export default function HomePage() {
   return (
     <main className="container">
@@ -18,8 +26,12 @@ export default function HomePage() {
 
         {/* One card per product, straight from the data. */}
         <div className="grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              preload={index === 0}
+            />
           ))}
         </div>
       </section>

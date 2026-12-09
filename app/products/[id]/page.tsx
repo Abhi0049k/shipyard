@@ -1,18 +1,51 @@
 // app/products/[id]/page.tsx
+import type { Metadata } from "next";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
-import { getProduct, products } from "../../data/products";
 import { notFound } from "next/navigation";
+import { getProduct, products } from "../../data/products";
 
-export const instant = false;
+// Reviews ships in its own chunk, fetched on demand below the fold.
+const Reviews = dynamic(() => import("./Reviews"), {
+  loading: () => <p className="reviews-loading">Loading reviews…</p>,
+});
 
-// Pre-build one static page per product at build time.
+/** Pre-builds one static route per product at build time. */
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
 }
 
-export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
-  const p = await params;
-  const product = getProduct(p.id);
+/** Generates per-product title and description metadata for each route. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  if (!product) {
+    return {
+      title: "Product not found | ShipYard",
+      description: "The requested ShipYard product could not be found.",
+    };
+  }
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.tagline,
+  };
+}
+
+/** Product detail page with optimized hero image and lazy-loaded reviews. */
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const product = getProduct(id);
 
   // If the id in the URL matches no product, show the 404 page.
   if (!product) {
@@ -21,11 +54,21 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
   return (
     <main className="container">
-      <Link href="/" className="back-link">← Back to catalog</Link>
+      <Link href="/" className="back-link">
+        ← Back to catalog
+      </Link>
 
       <article className="detail">
         <div className="detail-art" style={{ background: product.accent }}>
-          <span className="detail-emoji">{product.emoji}</span>
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={640}
+            height={480}
+            preload={true}
+            className="detail-img"
+            sizes="(max-width: 768px) 100vw, 560px"
+          />
         </div>
         <div className="detail-body">
           <span className="card-category">{product.category}</span>
@@ -42,6 +85,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </ul>
         </div>
       </article>
+
+      <Reviews productId={product.id} productName={product.name} />
     </main>
   );
 }
