@@ -7,6 +7,7 @@ export interface Product {
   tagline: string;
   price: number;
   category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
+  image: string;
   emoji: string;
   accent: string; // card art background color
   description: string;
@@ -20,6 +21,7 @@ export const products: Product[] = [
     tagline: "Everyday running sneakers built for long miles.",
     price: 129,
     category: "Sneakers",
+    image: "/products/wave-runner.jpg",
     emoji: "👟",
     accent: "#6c8cff",
     description:
@@ -32,13 +34,13 @@ export const products: Product[] = [
     tagline: "Wireless earbuds with deep, clean bass.",
     price: 89,
     category: "Audio",
+    image: "/products/pulse-buds.jpg",
     emoji: "🎧",
     accent: "#a06cff",
     description:
       "Compact earbuds with active noise cancellation and an eight-hour battery.",
     specs: ["Active noise cancel", "8h battery", "USB-C case", "IPX4 sweatproof"],
   },
-  // Add a few more of your own: aim for 6 to 8 products across the categories.
 ];
 
 // Helper: look up one product by its id. Returns undefined if not found.
