@@ -14,6 +14,8 @@ export interface Product {
   specs: string[];
 }
 
+const BASE_PATH = "/shipyard";
+
 export const products: Product[] = [
   {
     id: "wave-runner",
@@ -21,7 +23,7 @@ export const products: Product[] = [
     tagline: "Everyday running sneakers built for long miles.",
     price: 129,
     category: "Sneakers",
-    image: "/products/wave-runner.jpg",
+    image: `${BASE_PATH}/products/wave-runner.jpg`,
     emoji: "👟",
     accent: "#6c8cff",
     description:
@@ -34,7 +36,7 @@ export const products: Product[] = [
     tagline: "Wireless earbuds with deep, clean bass.",
     price: 89,
     category: "Audio",
-    image: "/products/pulse-buds.jpg",
+    image: `${BASE_PATH}/products/pulse-buds.jpg`,
     emoji: "🎧",
     accent: "#a06cff",
     description:

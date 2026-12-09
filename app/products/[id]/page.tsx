@@ -6,8 +6,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
 
-export const instant = false;
-
 // Reviews ships in its own chunk, fetched on demand below the fold.
 const Reviews = dynamic(() => import("./Reviews"), {
   loading: () => <p className="reviews-loading">Loading reviews…</p>,
