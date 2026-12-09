@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShipYard
 
-## Getting Started
+A fast, static-exported product-catalog storefront built with Next.js (App Router) and TypeScript.
 
-First, run the development server:
+- **Live site:** https://mangalam0015k.in/shipyard/
+- **Lighthouse Performance (Mobile):** 100 (Accessibility: 100, Best Practices: 100, SEO: 100)
+
+## Lighthouse Report (Mobile)
+
+![ShipYard Mobile Lighthouse Report](./docs/lighthouse-report.png)
+
+| Metric | Value |
+| --- | --- |
+| Performance | 100 |
+| First Contentful Paint (FCP) | 1.2 s |
+| Largest Contentful Paint (LCP) | 1.8 s |
+| Total Blocking Time (TBT) | 10 ms |
+| Cumulative Layout Shift (CLS) | 0 |
+| Speed Index | 1.9 s |
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000/shipyard` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To build the static export (`out/`):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## What It Does
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Browse a responsive product catalog grid and open dedicated static product detail pages (`/products/[id]`).
+- Optimized with `next/image` (explicit dimensions + eager preloading for LCP images), self-hosted `Inter` via `next/font/google`, lazy-loaded below-the-fold `Reviews` via `next/dynamic`, and per-page static + dynamic metadata (`generateMetadata`).
+- Resilient App Router states via `app/loading.tsx`, `app/error.tsx`, and `app/not-found.tsx`.
+- Automated static deployment to GitHub Pages via `.github/workflows/deploy.yml`.
